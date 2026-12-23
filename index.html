@@ -547,7 +547,7 @@ footer{background:#10051f;color:#bfb2d0;text-align:center;padding:28px 15px;bord
 <div class="jordan-university"><span class="uni-seal">MEU</span><span><b>جامعة الشرق الأوسط</b><small>عمّان</small></span></div>
 <div class="jordan-university"><span class="uni-seal">AHU</span><span><b>جامعة الحسين بن طلال</b><small>معان</small></span></div>
 </div>
-<p class="jordan-outreach-note">اضغط على اسم الجامعة لزيارة موقعها الرسمي. تتضمن الخريطة مواقع تقريبية لأغراض العرض التعريفي.</p>
+
 </div>
 </div>
 </div>
@@ -806,6 +806,27 @@ function filterCourses(){const q=search.value.trim().toLowerCase(),c=category.va
 search.addEventListener('input',filterCourses);category.addEventListener('change',filterCourses);
 </script>
 <script>
+// Open feedback and success-story images in the existing on-page lightbox instead of navigating to a data URL.
+(()=>{
+ const box=document.getElementById('galleryLightbox');
+ const image=document.getElementById('galleryLightboxImage');
+ const position=document.getElementById('galleryPosition');
+ if(!box||!image)return;
+ document.addEventListener('click',e=>{
+   const link=e.target.closest('a.feedback-image');
+   if(!link)return;
+   e.preventDefault();
+   const img=link.querySelector('img');
+   const src=(img&&img.currentSrc)|| (img&&img.src) || link.getAttribute('href');
+   if(!src)return;
+   image.src=src;
+   if(position)position.textContent='';
+   box.classList.add('open');
+   document.body.style.overflow='hidden';
+ });
+})();
+</script>
+<script>
 
 // Accessible gallery lightbox: original photos are shown without cropping or retouching.
 (()=>{
@@ -919,11 +940,11 @@ search.addEventListener('input',filterCourses);category.addEventListener('change
  const trainers={
   "marwan":{"gender":"مدرب","name":'د. مروان شمس الدين شلش',"exp":'25 سنة',"desc":'دكتوراه في الكيمياء التحليلية من جامعة العلوم الماليزية (USM).',"items":'<li>دكتوراه في الكيمياء التحليلية من جامعة العلوم الماليزية (USM).</li><li>خبرة تتجاوز 25 سنة.</li><li>عمل كباحث في كلية العلوم الكيميائية بجامعة العلوم الماليزية (USM).</li><li>خبرة 18 سنة في الصناعات الدوائية و12 سنة في شركة الحكمة الدوائية.</li><li>عمل أستاذاً مساعداً في قسم الكيمياء ثم في كلية الصيدلة بجامعة نجران (NBU) في السعودية.</li><li>يعمل حالياً دكتوراً وباحثاً في كلية الصيدلة، قسم تكنولوجيا الصيدلة، في جامعة الزرقاء الخاصة.</li><li>مدرب معتمد في مجموعة ACAC، وله خبرة أكاديمية ومهنية في مجال الصيدلة والصناعات الدوائية.</li>'},
   "refaat":{"gender":"مدرب","name":'د. رفعت نمر',"exp":'25 سنة',"desc":'حاصل على الدكتوراه في الكيمياء السريرية من جامعة هامبورغ في ألمانيا.',"items":'<li>حاصل على الدكتوراه في الكيمياء السريرية من جامعة هامبورغ في ألمانيا.</li><li>حاصل على شهادة أخصائي مختبرات طبية.</li><li>حاصل على شهادة البورد الأمريكي لعلم الأمراض السريرية كأخصائي.</li><li>نشر العديد من الأبحاث العلمية في مجلات عالمية.</li><li>عضو في الجمعية الأمريكية للكيمياء السريرية، والجمعية الألمانية لمطياف الكتلة، وجمعية التشخيص وعلوم المختبرات.</li><li>محكم دولي للعديد من المجلات العلمية.</li><li>مدرب معتمد في مجموعة ACAC، بإجمالي خبرة يقارب 25 سنة.</li>'},
-  "raneem":{"gender":"مدربة","name":'م. رنيم أحمد البوريني',"exp":'12–13 سنة',"desc":'مهندسة ومدربة في مجالات ضمان الجودة والصناعات الدوائية.',"items":'<li>خبرة تقارب 12–13 سنة في مجال ضمان الجودة QA في شركات الصناعات الدوائية.</li><li>ماجستير هندسة صناعية من الجامعة الأردنية.</li><li>بكالوريوس هندسة كيميائية من جامعة الطفيلة التقنية.</li><li>مدقق رئيسي معتمد وفق ISO 9001:2015.</li><li>مدربة معتمدة في مجموعة ACAC، وقدمت دورات وورشاً في GMP وQA وHVAC وValidation وRisk وSOP وData Integrity.</li>'},
+  "raneem":{"gender":"مدربة","name":'م. رنيم أحمد البوريني',"exp":'12–13 سنة',"desc":'مهندسة ومدربة في مجالات ضمان الجودة والصناعات الدوائية.',"items":'<li>خبرة تقارب 12–13 سنة في مجال ضمان الجودة QA في شركات الصناعات الدوائية.</li><li>عملت في شركة عمّان الدوائية.</li><li>تعمل حالياً في جامعة الحسين التقنية.</li><li>ماجستير هندسة صناعية من الجامعة الأردنية.</li><li>بكالوريوس هندسة كيميائية من جامعة الطفيلة التقنية.</li><li>مدقق رئيسي معتمد وفق ISO 9001:2015.</li><li>مدربة معتمدة في مجموعة ACAC، وقدمت دورات وورشاً في GMP وQA وHVAC وValidation وRisk وSOP وData Integrity.</li>'},
   "ahmed":{"gender":"مدرب","name":'أ. أحمد جمال الشلبي',"exp":'18–19 سنة',"desc":'مدرب معتمد في مجموعة ACAC، وخبرته في الصناعات الغذائية والدوائية وأنظمة المواصفات والجودة.',"items":'<li>مشرف إنتاج أول في شركة سنبورة الغذائية.</li><li>مدقق معتمد على مواصفة ISO 22000 وFSSC 22000 V6.</li><li>مدقق داخلي معتمد على مواصفتي ISO 45001 وISO 14001.</li><li>مدقق معتمد على مواصفة الحلال (HALAL).</li><li>خبرة في المواصفات والمقاييس الأردنية والخليجية والمواصفة السعودية GSO 2055-1.</li><li>حاصل على شهادات GMP وFood Allergy وRisk Assessment وTOT.</li><li>مدرب معتمد في مجموعة ACAC، بإجمالي خبرة يقارب 18–19 سنة في الصناعات الغذائية والدوائية.</li>'},
-  "salwa":{"gender":"مدربة","name":'أ. سلوى جبر محمود البوريني',"exp":'13 سنة',"desc":'متخصصة في الكيمياء وضمان الجودة والتوثيق في قطاع الصناعات الدوائية.',"items":'<li>بكالوريوس كيمياء من جامعة آل البيت.</li><li>خبرة مهنية في ضمان الجودة والتدقيق وضبط الوثائق في شركات صناعات دوائية، منها Chemvit وRAM Pharmaceutical وAmman Pharmaceutical Industries وSana Pharmaceuticals وSavvy Pharma، وفق السيرة الذاتية المرسلة.</li><li>شغلت مهام QA/IPQC وQA Documentation Supervisor وQA Section Head وQA Documentation Senior Officer.</li><li>إجمالي الخبرة يقارب 13 سنة.</li><li>مدربة معتمدة ضمن مجموعة ACAC، وقدمت دورات وورشاً تدريبية.</li>'},
+  "salwa":{"gender":"مدربة","name":'أ. سلوى جبر محمود البوريني',"exp":'13 سنة',"desc":'متخصصة في الكيمياء وضمان الجودة والتوثيق في قطاع الصناعات الدوائية.',"items":'<li>بكالوريوس كيمياء من جامعة آل البيت.</li><li>خبرة مهنية في ضمان الجودة والتدقيق وضبط الوثائق في شركات صناعات دوائية، منها Chemvit وRAM Pharmaceutical وAmman Pharmaceutical Industries وSana Pharmaceuticals وSavvy Pharma.</li><li>شغلت مهام QA/IPQC وQA Documentation Supervisor وQA Section Head وQA Documentation Senior Officer.</li><li>إجمالي الخبرة يقارب 13 سنة.</li><li>مدربة معتمدة ضمن مجموعة ACAC، وقدمت دورات وورشاً تدريبية.</li>'},
   "aseel":{"gender":"مدربة","name":'أ. أصيل محمد خير يونس',"exp":'22–23 سنة',"desc":'أخصائية في السلامة والصحة المهنية، ومدربة في مجالات السلامة والتدريب.',"items":'<li>أخصائية السلامة والصحة المهنية.</li><li>خبرة تتجاوز 22 سنة، وخبرة مهنية في السعودية والأردن.</li><li>حاصلة على شهادة الماجستير في الكيمياء.</li><li>حاصلة على أكثر من 35 شهادة في مجالات مختلفة.</li><li>حاصلة على شهادات واعتمادات OSHA وNEBOSH، ودبلوم هندسة السلامة والصحة المهنية.</li><li>حاصلة على رخصة مزاولة مهنة مشرف السلامة والصحة المهنية المعتمدة من وزارة العمل.</li><li>مدربة معتمدة في مجموعة ACAC، ومحاضرة في الجامعة الأردنية، وقدمت العديد من الدورات والورشات.</li>'},
-  "asmaa":{"gender":"مدربة","name":'م. أسماء إبراهيم الدريني',"exp":'18–19 سنة',"desc":'مهندسة كيميائية ومدربة في مجالات توكيد الجودة والصناعات الدوائية.',"items":'<li>بكالوريوس هندسة كيميائية من الجامعة الأردنية.</li><li>خبرة تقارب 18–19 سنة في مجال الصناعات الدوائية وتوكيد الجودة.</li><li>مديرة قسم توكيد الجودة QA في شركة للصناعات الدوائية، وفق المعلومات المرسلة.</li><li>مدربة معتمدة في مجموعة ACAC.</li><li>قدمت دورات وورشاً في مجالات GMP وQA وHVAC وValidation وRisk وغيرها.</li><li>حاصلة على شهادات واعتمادات مهنية وتدريبية.</li>'},
+  "asmaa":{"gender":"مدربة","name":'م. أسماء إبراهيم الدريني',"exp":'18–19 سنة',"desc":'مهندسة كيميائية ومدربة في مجالات توكيد الجودة والصناعات الدوائية.',"items":'<li>بكالوريوس هندسة كيميائية من الجامعة الأردنية.</li><li>خبرة تقارب 18–19 سنة في مجال الصناعات الدوائية وتوكيد الجودة.</li><li>عملت في عدة شركات أدوية، منها شركة عمّان الدوائية، وشركة الجديد للصناعات الدوائية، وشركة الحياة الدولية.</li><li>مدربة معتمدة في مجموعة ACAC.</li><li>قدمت دورات وورشاً في مجالات GMP وQA وHVAC وValidation وRisk وغيرها.</li><li>حاصلة على شهادات واعتمادات مهنية وتدريبية.</li>'},
  };
  const open=(el)=>{el.classList.add("open");document.body.style.overflow="hidden"};
  const close=(el)=>{el.classList.remove("open");if(!document.querySelector(".acac-modal.open"))document.body.style.overflow=""};
